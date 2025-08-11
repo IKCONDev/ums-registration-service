@@ -1,0 +1,118 @@
+login:
+  url:
+    path: /login
+
+server:
+  port: 9019
+  max-http-request-header-size: 800KB
+
+spring:
+  profiles:
+    active: dev
+  application:
+    name: UMS-USER-REGISTRATION-SERVICE
+  devtools:
+    restart:
+      enabled: true
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+token:
+  expiration_time: 8640000
+  secret: hgsd75767sdj87sd708bjh65
+
+client:
+  request-details:
+    url: http://ip-api.com/json/
+
+threadpool:
+  corePoolSize: 5
+  maxPoolSize: 10
+  queueCapacity: 25
+
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5432/umsadmindb
+    username: postgres
+    password: manager
+    hikari:
+      max-lifetime: 900000
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: umssuite2@gmail.com
+    password: kllb xamb xsmn psnb
+    properties:
+      mail:
+        smtp:
+          starttls:
+            enable: true
+
+---
+spring:
+  config:
+    activate:
+      on-profile: sit
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://10.10.1.112:5432/umsadmindb
+    username: postgres
+    password: manager
+    hikari:
+      maximum-pool-size: 100
+      max-lifetime: 900000
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: umssuite2@gmail.com
+    password: kllb xamb xsmn psnb
+    properties:
+      mail:
+        smtp:
+          starttls:
+            enable: true
+
+---
+spring:
+  config:
+    activate:
+      on-profile: demo
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://10.0.1.126:5432/umsadmindb
+    username: postgres
+    password: manager
+    hikari:
+      maximum-pool-size: 100
+      max-lifetime: 900000
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: umssuite2@gmail.com
+    password: kllb xamb xsmn psnb
+    properties:
+      mail:
+        smtp:
+          starttls:
+            enable: true
